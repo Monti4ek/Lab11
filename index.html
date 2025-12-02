@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Language Learning</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #f2f2f2;
+  margin-top: 50px;
+}
+
+.card {
+  width: 250px;
+  height: 140px;
+  margin: auto;
+  border: 2px solid #000;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: #fff;
+}
+
+input {
+  margin-top: 15px;
+  padding: 8px;
+  width: 230px;
+}
+
+button {
+  margin: 8px;
+  padding: 8px 12px;
+}
+
+#stat {
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+.green { color: green; }
+.red { color: red; }
+</style>
+
+</head>
+<body>
+
+<h2>Language learning</h2>
+
+<div class="card" id="card">Натисни "Почати"</div>
+
+<input id="answer" placeholder="Введи переклад">
+
+<br>
+
+<button onclick="start()">Почати</button>
+<button onclick="check()">Перевірити</button>
+
+<div id="stat">
+  <span class="green">Вірно: <b id="c">0</b></span> |
+  <span class="red">Невірно: <b id="w">0</b></span><br>
+  Крок: <b id="s">0</b> / <b id="t">10</b>
+</div>
+
+<script>
+
+let words = [
+  {en:"always", ua:"завжди"},
+  {en:"dog", ua:"собака"},
+  {en:"cat", ua:"кіт"},
+  {en:"book", ua:"книга"},
+  {en:"sun", ua:"сонце"},
+  {en:"moon", ua:"місяць"},
+  {en:"car", ua:"машина"},
+  {en:"tree", ua:"дерево"},
+  {en:"house", ua:"будинок"},
+  {en:"friend", ua:"друг"}
+];
+
+
+let used = [];
+let current = null;
+let correct = 0;
+let wrong = 0;
+let step = 0;
+
+document.getElementById("t").innerText = words.length;
+
+
+function start() {
+  used = [];
+  correct = 0;
+  wrong = 0;
+  step = 0;
+  nextWord();
+  update();
+}
+
+
+function nextWord() {
+  if (used.length === words.length) {
+    finish();
+    return;
+  }
+
+  let i;
+  do {
+    i = Math.floor(Math.random() * words.length);
+  } while (used.includes(i));
+
+  used.push(i);
+  current = words[i];
+  document.getElementById("card").innerText = current.en;
+
+  document.getElementById("answer").value = "";
+  step++;
+  update();
+}
+
+
+function check() {
+  let value = document.getElementById("answer").value.trim().toLowerCase();
+
+  if (!value) {
+    alert("Введи переклад!");
+    return;
+  }
+
+  if (value === current.ua) {
+    correct++;
+    document.getElementById("card").style.borderColor = "green";
+  } else {
+    wrong++;
+    document.getElementById("card").style.borderColor = "red";
+    alert("Правильно: " + current.ua);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("card").style.borderColor = "#000";
+    nextWord();
+  }, 600);
+}
+
+
+function update() {
+  c.innerText = correct;
+  w.innerText = wrong;
+  s.innerText = step;
+}
+
+
+function finish() {
+  let percent = Math.round(correct / words.length * 100);
+  let level = percent >= 80 ? "Високий" : percent >= 50 ? "Середній" : "Низький";
+
+  alert(
+    "Тест завершено\n\n" +
+    "Вірно: " + correct +
+    "\nНевірно: " + wrong +
+    "\nРівень: " + level +
+    "\nУспішність: " + percent + "%"
+  );
+}
+</script>
+
+</body>
+</html>
